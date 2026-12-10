@@ -93,8 +93,111 @@
     text-wrap: wrap;
 }
 
-#monthly-donation-group .donate-button {
-    width: 100%;
+#donation-return-dialog {
+    width: min(34rem, calc(100% - 2rem));
+    padding: 2rem;
+    border: 8px solid var(--color-blue);
+    border-radius: var(--corner-radius-big);
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    text-align: center;
+}
+
+#donation-return-dialog::backdrop {
+    background-color: var(--color-dark-a-bit-transparent);
+}
+
+#donation-return-title {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+}
+
+/* Give the message initial focus without drawing a ring around the text. */
+#donation-return-title:focus {
+    outline: none;
+}
+
+.donation-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-right: 10px;
+}
+
+.donation-row > * {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.donation-row .cta-button {
+    margin: 0;
+    padding-inline: 10px;
+}
+
+.donation-row .cta-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+    border-color: var(--color-blue);
+    background-color: var(--color-light-a-bit-transparent);
+    box-shadow: 10px 10px 0 0 var(--color-dark-a-bit-transparent);
+    color: var(--color-dark);
+}
+
+.donation-amount {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 2px solid var(--color-blue);
+    background: var(--color-light);
+    color: var(--color-dark);
+    font-size: 1.5rem;
+    cursor: text;
+}
+
+.donation-amount:focus-within {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 2px;
+}
+
+.donation-amount:has(input[aria-invalid="true"]) {
+    border-color: #a51d2d;
+    outline-color: #a51d2d;
+}
+
+.donation-amount input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.donation-amount:focus-within .fa-pencil {
+    visibility: hidden;
+}
+
+.donation-error {
+    margin: 8px 0 0;
+    color: #a51d2d;
+    font-weight: 400;
+}
+
+.donation-status {
+    margin: 14px 0 0;
+}
+
+.donation-status:empty {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .donation-spinner {
+        display: none;
+    }
 }
 
 .currency-title {
@@ -119,6 +222,9 @@
 /* Small devices (portrait tablets and large phones, 600px and up) */
 /******************************************************************************************/
 @media only screen and (min-width: 600px) {
+    .donation-amount {
+        font-size: 2rem;
+    }
 }
 
 /******************************************************************************************/

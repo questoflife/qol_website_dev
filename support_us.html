@@ -46,6 +46,8 @@
 
     <!-- Javascript -->
     <script src="js/collapsible.js"></script>
+    <script src="js/currency-input.js" defer></script>
+    <script src="js/donations.js" defer></script>
 
 </head>
 
@@ -138,6 +140,12 @@
                     <br>
                     <div class="mycard clear-mycard centred-mycard">
                         <div class="mycard-content-block">
+                            <dialog id="donation-return-dialog" aria-labelledby="donation-return-title">
+                                <h2 id="donation-return-title" class="popup-title" tabindex="-1" autofocus></h2>
+                                <form method="dialog">
+                                    <button class="cta-button" type="submit">OK</button>
+                                </form>
+                            </dialog>
                             <button type="button" class="collapsible">
                                 <div>
                                     <i class="fa-icon fa-solid fa-hand-holding-dollar"></i>
@@ -227,37 +235,52 @@
 
                                 <br>
                                 <br>
-                                <div class="medium-mycard-text">One-Off Donations via Credit / Debit Card</div>
+                                <p class="small-mycard-text">Cloudflare checks your request before you’re taken to Stripe’s secure checkout to pay by credit or debit card.</p>
+                                <div class="medium-mycard-text">One-Off Donations via Stripe</div>
                                 <div class="one-off-donations">
-                                    <a id="donate-once-button" class="cta-button donate-button" href="https://donate.stripe.com/9AQg2GalegEwcHm28j" target="_blank">
-                                        <div>Custom Amount £ (GBP)</div>
-                                    </a>
-                                    <!-- <a id="donate-once-button" class="cta-button donate-button" href="https://donate.stripe.com/fZe6s650Udsk8r68wF" target="_blank">
-                                        <div>Custom Amount € (EUR)</div>
-                                    </a>
-                                    <a id="donate-once-button" class="cta-button donate-button" href="https://donate.stripe.com/4gw5o20KE1JCePu3cm" target="_blank">
-                                        <div>Custom Amount $ (USD)</div>
-                                    </a> -->
+                                    <form class="donation-controls" data-donation-path="/v1/donations/one-off"
+                                        data-turnstile-action="donate_one_off">
+                                        <div class="donation-row">
+                                            <label class="donation-amount">
+                                                <span class="visually-hidden">One-off donation amount in pounds</span>
+                                                <span aria-hidden="true">&pound;</span>
+                                                <input id="donation-one-off-amount" name="amount" type="text"
+                                                    inputmode="decimal" maxlength="16" value="10.00"
+                                                    data-min-pence="400" data-max-pence="50000"
+                                                    aria-describedby="donation-one-off-error">
+                                                <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                            </label>
+                                            <button class="cta-button donate-button" type="submit" disabled
+                                                aria-label="Donate once">Donate</button>
+                                        </div>
+                                        <p class="donation-error" id="donation-one-off-error" hidden></p>
+                                        <p class="donation-status" role="status"></p>
+                                        <div class="donation-turnstile"></div>
+                                    </form>
                                 </div>
                                 <br>
                                 <br>
-                                <div class="medium-mycard-text">Monthly Donations via Credit / Debit Card</div>
+                                <div class="medium-mycard-text">Monthly Donations via Stripe</div>
                                 <div id="monthly-donation-group" class="monthly-donations">
-                                    <a id="donate-monthly-5-button" class="cta-button donate-button" href="https://donate.stripe.com/aEU8Aectm73WcHm6oE" target="_blank">
-                                        <span class="currency-label"> £5</span>
-                                    </a>
-                                    <a id="donate-monthly-15-button" class="cta-button donate-button" href="https://donate.stripe.com/4gw3fU792gEw7n24gv" target="_blank">
-                                        <span class="currency-label"> £15</span>
-                                    </a>
-                                    <a id="donate-monthly-30-button" class="cta-button donate-button" href="https://donate.stripe.com/cN26s6ale88022I8wK" target="_blank">
-                                        <span class="currency-label"> £30</span>
-                                    </a>
-                                    <a id="donate-monthly-50-button" class="cta-button donate-button" href="https://donate.stripe.com/8wMaImbpi8804aQcMZ" target="_blank">
-                                        <span class="currency-label"> £50</span>
-                                    </a>
-                                    <a id="donate-monthly-100-button" class="cta-button donate-button" href="https://buy.stripe.com/4gw17M50Uag836M00c" target="_blank">
-                                        <span class="currency-label"> £100</span>
-                                    </a>
+                                    <form class="donation-controls" data-donation-path="/v1/donations/monthly"
+                                        data-turnstile-action="donate_monthly">
+                                        <div class="donation-row">
+                                            <label class="donation-amount">
+                                                <span class="visually-hidden">Monthly donation amount in pounds</span>
+                                                <span aria-hidden="true">&pound;</span>
+                                                <input id="donation-monthly-amount" name="amount" type="text"
+                                                    inputmode="decimal" maxlength="16" value="5.00"
+                                                    data-min-pence="400" data-max-pence="50000"
+                                                    aria-describedby="donation-monthly-error">
+                                                <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                            </label>
+                                            <button class="cta-button donate-button" type="submit" disabled
+                                                aria-label="Donate monthly">Donate</button>
+                                        </div>
+                                        <p class="donation-error" id="donation-monthly-error" hidden></p>
+                                        <p class="donation-status" role="status"></p>
+                                        <div class="donation-turnstile"></div>
+                                    </form>
                                 </div>
                                 <br>
                                 <br>
@@ -278,7 +301,7 @@
                                 <br>
                                 <!-- In-Kind Donations -->
                                 <div class="medium-mycard-text">In-Kind Donations</div>
-                                <div class="small-mycard-text">
+                                <div class="small-mycard-text pb-3">
                                     <p>
                                         If you prefer to support our operations by donating resources or
                                         services directly, such as materials, use of software, or
